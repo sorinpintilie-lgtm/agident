@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agident - Stomatologie Modernă Sector 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: 'var(--accent)',
+                        accentDeep: 'var(--accentDeep)',
+                        text: 'var(--text)',
+                        muted: 'var(--muted)',
+                        bg: 'var(--bg)',
+                        white: 'var(--white)',
+                        ui: 'var(--ui)',
+                        slate: 'var(--slate)',
+                    },
+                },
+            },
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ad44bb;
+            --accentDeep: #55155d;
+            --text: #150E1F;
+            --muted: #3D3647;
+            --bg: #faf9ff;
+            --white: #FFFFFF;
+            --ui: #F6F7F8;
+            --slate: #4B4F58;
+            --promo-height: 40px;
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        .precision-grid {
+            background-image: 
+                linear-gradient(rgba(173, 68, 187, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(173, 68, 187, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        .micro-dots {
+            background-image: radial-gradient(circle, var(--accent) 1px, transparent 1px);
+            background-size: 10px 10px;
+            opacity: 0.03;
+        }
+
+        .gradient-haze {
+            background: linear-gradient(135deg, rgba(85, 21, 93, 0.05) 0%, rgba(173, 68, 187, 0.03) 100%);
+        }
+
+        .radial-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .premium-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(173, 68, 187, 0.1);
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accentDeep));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .premium-card:hover::before {
+            opacity: 1;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(173, 68, 187, 0.2) 50%, transparent);
+            opacity: 0.6;
+            margin: 4rem 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(173, 68, 187, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .feature-chip {
+            display: inline-block;
+            background: white;
+            color: var(--text);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(173, 68, 187, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .feature-chip:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(173, 68, 187, 0.1);
+            border-color: var(--accent);
+        }
+
+        .quote-mark {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 4rem;
+            color: rgba(173, 68, 187, 0.05);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accentDeep));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(173, 68, 187, 0.25);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(173, 68, 187, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(173, 68, 187, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--accent);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(173, 68, 187, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-secondary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 25px rgba(173, 68, 187, 0.2);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(173, 68, 187, 0.2);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accentDeep));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            min-height: 180px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .triage-pill {
+            background: var(--ui);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .triage-pill:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .triage-pill.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .promo-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--promo-height);
+            background: #F2B94B;
+            color: #1F2933;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: normal;
+            z-index: 9999;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .promo-bar-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+
+        .promo-bar-link {
+            color: #2F80ED;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .promo-bar-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .promo-bar-cta {
+            background: #2F80ED;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.2s ease;
+        }
+
+        .promo-bar-cta:hover {
+            background: #1E60C2;
+        }
+
+        /* Mobile promo bar */
+        .promo-bar-mobile {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 1rem;
+        }
+
+        .promo-bar-mobile-left {
+            flex: 1;
+            text-align: left;
+        }
+
+        .promo-bar-mobile-center {
+            flex: 1;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .promo-bar-mobile-right {
+            flex: 1;
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            .promo-bar-content {
+                display: none;
+            }
+
+            .promo-bar-mobile {
+                display: flex;
+            }
+        }
+
+        @media (min-width: 769px) {
+            body {
+                padding-top: calc(var(--promo-height) + env(safe-area-inset-top));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: calc(var(--promo-height) + env(safe-area-inset-top));
+            }
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .floating-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .mobile-cta-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem;
+            display: none;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-cta-bar {
+                display: block;
+            }
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .fade-in-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .fade-in-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .fade-in-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .testimonial-card {
+            background: var(--ui);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--ui);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--bg);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(173, 68, 187, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent), var(--accentDeep));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(173, 68, 187, 0.4);
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+            opacity: 0.3;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Fixed Promo Bar -->
+    <div class="promo-bar">
+        <div class="promo-bar-content">
+            <span>Concept demo • Conținut orientativ • Dezvoltat de sky.ro •</span>
+            <a href="mailto:dan.trifan@sky.ro" class="promo-bar-link">dan.trifan@sky.ro</a>
+            <span>•</span>
+            <a href="tel:+40720088880" class="promo-bar-link">+4 0720 088 880</a>
+            <a href="#" class="promo-bar-cta">Vezi detalii</a>
+        </div>
+        <div class="promo-bar-mobile">
+            <div class="promo-bar-mobile-left">Concept demo</div>
+            <div class="promo-bar-mobile-center">Dezvoltat de sky.ro</div>
+            <div class="promo-bar-mobile-right">
+                <a href="tel:+40720088880" class="promo-bar-link">+4 0720 088 880</a>
+            </div>
+        </div>
+    </div>
+    <!-- Background Effects -->
+    <div class="fixed inset-0 gradient-haze grain-overlay micro-dots pointer-events-none"></div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/40720088880" class="floating-whatsapp" target="_blank">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            <path d="M9.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path>
+            <path d="M14.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path>
+            <path d="M11 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path>
+            <path d="M16 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path>
+        </svg>
+    </a>
+
+    <!-- Mobile CTA Bar -->
+    <div class="mobile-cta-bar">
+        <div class="flex justify-around items-center">
+            <a href="tel:0726439492" class="flex flex-col items-center">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-600 mb-1">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span class="text-sm font-medium text-gray-800">Sună</span>
+            </a>
+            <a href="https://wa.me/40726439492" class="flex flex-col items-center" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-500 mb-1">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span class="text-sm font-medium text-gray-800">WhatsApp</span>
+            </a>
+            <a href="#programare" class="flex flex-col items-center">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-600 mb-1">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span class="text-sm font-medium text-gray-800">Programează</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm" style="top: calc(var(--promo-height) + env(safe-area-inset-top))">
+
+
+        <!-- Main Navigation -->
+        <nav class="bg-white shadow-sm">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-2">
+                        <img src="agident-logo-2.png" alt="Agident Logo" class="h-10 w-auto">
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#servicii" class="nav-link text-gray-700 hover:text-accent font-medium">Servicii</a>
+                        <a href="#ficsi24h" class="nav-link text-gray-700 hover:text-accent font-medium">Dinți ficși 24h</a>
+                        <a href="#preturi" class="nav-link text-gray-700 hover:text-accent font-medium">Prețuri</a>
+                        <a href="#cazuri" class="nav-link text-gray-700 hover:text-accent font-medium">Cazuri</a>
+                        <a href="#echipa" class="nav-link text-gray-700 hover:text-accent font-medium">Echipă</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-accent font-medium">Contact</a>
+                    </div>
+
+                    <a href="#programare" class="btn-primary hidden md:inline-block">
+                        Programează-te
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-700">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu -->
+                <div id="mobileMenu" class="md:hidden hidden pb-4">
+                    <a href="#servicii" class="block py-2 text-gray-700 hover:text-accent font-medium">Servicii</a>
+                    <a href="#ficsi24h" class="block py-2 text-gray-700 hover:text-accent font-medium">Dinți ficși 24h</a>
+                    <a href="#preturi" class="block py-2 text-gray-700 hover:text-accent font-medium">Prețuri</a>
+                    <a href="#cazuri" class="block py-2 text-gray-700 hover:text-accent font-medium">Cazuri</a>
+                    <a href="#echipa" class="block py-2 text-gray-700 hover:text-accent font-medium">Echipă</a>
+                    <a href="#contact" class="block py-2 text-gray-700 hover:text-accent font-medium">Contact</a>
+                    <a href="#programare" class="mt-4 btn-primary block text-center">
+                        Programează-te
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <video 
+                autoplay 
+                muted 
+                loop 
+                playsinline
+                class="w-full h-full object-cover"
+                poster="a-closeup-shot-of-a-smiling-woman-showing-her-clea-2026-01-11-08-37-43-utc.jpg"
+            >
+                <source src="Smile-Of-A-Charming-Girl-With-Perfect-White-Teeth-4K-2025-12-17-05-05-19-Utc.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-r from-accentDeep/85 via-accent/75 to-accentDeep/65"></div>
+            <div class="absolute inset-0 precision-grid"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl text-center mx-auto fade-in">
+                <span class="eyebrow bg-white/10 text-white border border-white/20">
+                    De peste 15 ani în domeniu
+                </span>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-8 leading-tight tracking-tight">
+                    Stomatologie modernă în Sector 5.
+                </h1>
+
+                <div class="flex flex-wrap justify-center gap-6 mb-10">
+                    <a href="#programare" class="btn-primary text-lg px-10 py-4">
+                        Programează-te
+                    </a>
+                    <a href="tel:0726439492" class="btn-secondary bg-white text-accent border-accent hover:bg-accent hover:text-white text-lg px-10 py-4">
+                        Sună acum
+                    </a>
+
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-800">
+                    <span class="feature-chip bg-white text-accent border-accent/20">
+                        <span class="flex items-center space-x-2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>Plan pe etape</span>
+                        </span>
+                    </span>
+                    <span class="feature-chip bg-white text-accent border-accent/20">
+                        <span class="flex items-center space-x-2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span>Estimare înainte</span>
+                        </span>
+                    </span>
+                    <span class="feature-chip bg-white text-accent border-accent/20">
+                        <span class="flex items-center space-x-2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            <span>Opțiuni de tratament</span>
+                        </span>
+                    </span>
+                    <span class="feature-chip bg-white text-accent border-accent/20">
+                        <span class="flex items-center space-x-2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            <span>Rate 0% (BT)</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-bg to-transparent"></div>
+    </section>
+
+    <!-- Offer Section -->
+    <section class="py-12 bg-gradient-to-r from-accent to-accentDeep">
+        <div class="container mx-auto px-4">
+            <div class="bg-accentDeep/30 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-white/20">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-white">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="bg-white/20 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                Pachet igienizare
+                            </span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4">
+                            Igienizare completă – 200 lei
+                        </h2>
+                        <ul class="space-y-3 text-white/90 mb-6">
+                            <li class="flex items-center space-x-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span class="text-lg">Consultație</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span class="text-lg">Plan de tratament</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span class="text-lg">Detartraj + periaj</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span class="text-lg">Air-flow</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span class="text-lg">Evaluare gingivală</span>
+                            </li>
+                        </ul>
+                        <p class="text-base text-white/80 font-medium">
+                            Disponibil în limita sloturilor săptămânale.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <a href="#programare" class="inline-block text-lg px-8 py-4 bg-white text-accentDeep hover:bg-gray-100 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-xl">
+                            Rezervă un loc
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work Section -->
+    <section class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+                    3 pași. Fără improvizații.
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center fade-in relative group">
+                    <div class="absolute inset-0 overflow-hidden rounded-2xl">
+                        <img 
+                            src="a-woman-at-an-appointment-with-a-professional-dent-2026-01-05-05-08-43-utc.jpg" 
+                            alt="Evaluare dentară" 
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="step-number mx-auto mb-4 bg-white/20 backdrop-blur-sm text-white border-white/20">1</div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Evaluare</h3>
+                        <p class="text-white">
+                            Vedem exact ce e de făcut.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center fade-in relative group">
+                    <div class="absolute inset-0 overflow-hidden rounded-2xl">
+                        <img 
+                            src="professional-team-of-dentists-and-assistants-posin-2026-01-07-01-01-37-utc.jpg" 
+                            alt="Plan și cost" 
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="step-number mx-auto mb-4 bg-white/20 backdrop-blur-sm text-white border-white/20">2</div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Plan + cost</h3>
+                        <p class="text-white">
+                            Primești opțiuni și estimare înainte.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center fade-in relative group">
+                    <div class="absolute inset-0 overflow-hidden rounded-2xl">
+                        <img 
+                            src="with-the-help-of-high-tech-equipment-and-expert-sk-2026-01-05-04-52-49-utc.jpg" 
+                            alt="Execuție tratament" 
+                            class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="step-number mx-auto mb-4 bg-white/20 backdrop-blur-sm text-white border-white/20">3</div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Execuție</h3>
+                        <p class="text-white">
+                            Tratament curat, controlat, cu follow-up.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#programare" class="btn-primary">
+                    Programează evaluarea
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Services Section -->
+    <section id="servicii" class="py-16 md:py-24 bg-purple-50 relative">
+        <div class="absolute inset-0 micro-dots"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="eyebrow">Servicii</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Alege după obiectiv
+                </h2>
+                <p class="text-lg text-muted max-w-2xl mx-auto">
+                    Servicii personalizate pentru fiecare nevoile tale
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="premium-card fade-in overflow-hidden relative">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img 
+                            src="close-up-of-young-woman-s-mouth-2026-01-11-09-42-06-utc.jpg" 
+                            alt="Tratament durere dentară" 
+                            class="w-full h-64 object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Scap de durere</h3>
+                            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-white mb-6">
+                            Consultație + tratament orientat pe cauză.
+                        </p>
+                        <a href="#" class="text-white font-medium hover:text-accent flex items-center space-x-2">
+                            <span>Detalii</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in overflow-hidden relative">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img 
+                            src="woman-s-lips-and-teeth-smile-close-up-2026-01-06-10-56-09-utc.jpg" 
+                            alt="Igienizare dentară" 
+                            class="w-full h-64 object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Îmi fac igienizarea</h3>
+                            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-white mb-6">
+                            Curățare profesională + recomandări.
+                        </p>
+                        <a href="#" class="text-white font-medium hover:text-accent flex items-center space-x-2">
+                            <span>Detalii</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in overflow-hidden relative">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img 
+                            src="woman-holds-aligners-in-dentistry-while-sitting-in-2026-01-08-07-50-11-utc.jpg" 
+                            alt="Dinți ficși" 
+                            class="w-full h-64 object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Dinți ficși (24h)</h3>
+                            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-white mb-6">
+                            Plan pentru reabilitare rapidă.
+                        </p>
+                        <a href="#" class="text-white font-medium hover:text-accent flex items-center space-x-2">
+                            <span>Detalii</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in overflow-hidden relative">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img 
+                            src="with-the-help-of-high-tech-equipment-and-expert-sk-2026-01-05-04-52-49-utc.jpg" 
+                            alt="Implant dentar" 
+                            class="w-full h-64 object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Implant dentar</h3>
+                            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-white mb-6">
+                            Înlocuire stabilă, pe termen lung.
+                        </p>
+                        <a href="#" class="text-white font-medium hover:text-accent flex items-center space-x-2">
+                            <span>Detalii</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in overflow-hidden relative">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img 
+                            src="Young-Beautiful-Woman-Smile-After-Dental-Whitening-4K-2025-12-17-09-15-56-Utc.mp4" 
+                            alt="Zâmbet estetic" 
+                            class="w-full h-64 object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Zâmbet mai alb / estetic</h3>
+                            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-white mb-6">
+                            Albire, fațete, ajustări.
+                        </p>
+                        <a href="#" class="text-white font-medium hover:text-accent flex items-center space-x-2">
+                            <span>Detalii</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in overflow-hidden relative">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img 
+                            src="dental-tools-medical-equipment-2026-01-07-01-00-49-utc.jpg" 
+                            alt="Aparat dentar" 
+                            class="w-full h-64 object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <div class="relative z-10 p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Aparat dentar</h3>
+                            <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="text-white mb-6">
+                            Opțiuni moderne, în funcție de caz.
+                        </p>
+                        <a href="#" class="text-white font-medium hover:text-accent flex items-center space-x-2">
+                            <span>Detalii</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="#" class="btn-primary">
+                    Vezi toate serviciile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases Section -->
+    <section id="cazuri" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+                    Cazuri rezolvate
+                </h2>
+                <p class="text-lg text-muted">
+                    Rezultate documentate. Explicații scurte.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card fade-in">
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Reabilitare estetică</h3>
+                    <p class="text-muted mb-4">
+                        Ce s-a făcut + de ce.
+                    </p>
+                    <a href="#" class="text-accent font-medium hover:text-accentDeep">
+                        Vezi →
+                    </a>
+                </div>
+
+                <div class="card fade-in">
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Dinți ficși</h3>
+                    <p class="text-muted mb-4">
+                        Etape + timp + plan.
+                    </p>
+                    <a href="#" class="text-accent font-medium hover:text-accentDeep">
+                        Vezi →
+                    </a>
+                </div>
+
+                <div class="card fade-in">
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Igienizare & gingii</h3>
+                    <p class="text-muted mb-4">
+                        Protocol + recomandări.
+                    </p>
+                    <a href="#" class="text-accent font-medium hover:text-accentDeep">
+                        Vezi →
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#" class="btn-secondary">
+                    Vezi toate cazurile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Section -->
+    <section id="echipa" class="py-16 md:py-24 bg-gradient-to-r from-purple-50 to-purple-100">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="card">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+                            Dr. Kostandin Mustaka
+                        </h2>
+                        <p class="text-xl text-muted mb-6">
+                            Fondator · Medic stomatolog
+                        </p>
+                        <p class="text-lg text-muted mb-8 leading-relaxed">
+                            Standardul nostru e simplu: explicație clară, recomandare corectă, 
+                            execuție precisă.
+                        </p>
+                        <a href="#" class="btn-primary">
+                            Vezi echipa
+                        </a>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-accent/10 to-accentDeep/10 rounded-3xl p-8">
+                            <div class="bg-white rounded-2xl p-6 shadow-lg overflow-hidden">
+                                <div class="relative">
+                                    <img 
+                                        src="professional-team-of-dentists-and-assistants-posin-2026-01-07-01-01-37-utc.jpg" 
+                                        alt="Echipă de dentistii Agident" 
+                                        class="w-full h-64 object-cover rounded-lg"
+                                    >
+                                    <div class="absolute inset-0 bg-gradient-to-t from-accent/60 to-transparent flex items-end">
+                                        <div class="p-6 text-white">
+                                            <h3 class="text-2xl font-bold mb-2">Echipă profesională</h3>
+                                            <p class="text-sm opacity-90">Specialiști cu experiență</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-accent/20 rounded-full opacity-50 blur-xl"></div>
+                        <div class="absolute -top-6 -right-6 w-24 h-24 bg-accent/30 rounded-full opacity-50 blur-xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financing Section -->
+    <section id="preturi" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+                        Plată în 6 rate, fără dobândă
+                    </h2>
+                    <p class="text-lg text-muted mb-6 leading-relaxed">
+                        Poți împărți costul tratamentului prin Banca Transilvania.
+                    </p>
+                    <a href="#" class="btn-primary">
+                        Întreabă la recepție
+                    </a>
+                </div>
+
+                <div class="fade-in">
+                    <div class="card">
+                        <div class="text-center">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent mx-auto mb-4">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <h3 class="text-xl font-bold mb-2 text-gray-900">6 rate</h3>
+                            <p class="text-muted mb-4">fără dobândă</p>
+                            <div class="text-sm text-gray-500">
+                                <p>Banca Transilvania</p>
+                                <p>Simplu și rapid</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Reviews Section -->
+    <section class="py-16 md:py-24 bg-white relative">
+        <div class="absolute inset-0 gradient-haze"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="eyebrow">Recenzii</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Ce au apreciat pacienții
+                </h2>
+                <p class="text-lg text-muted max-w-2xl mx-auto">
+                    Claritate, timp și rezultate sunt valorile noastre
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="premium-card fade-in relative">
+                    <div class="quote-mark">"</div>
+                    <p class="text-muted mb-6 relative z-10">
+                        „Explică pe înțeles și nu te grăbește.”
+                    </p>
+                    <div class="flex items-center space-x-3 relative z-10">
+                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                            <span class="text-accent font-bold">M</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Maria P.</p>
+                            <div class="flex text-yellow-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in relative">
+                    <div class="quote-mark">"</div>
+                    <p class="text-muted mb-6 relative z-10">
+                        „Costurile au fost comunicate înainte.”
+                    </p>
+                    <div class="flex items-center space-x-3 relative z-10">
+                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                            <span class="text-accent font-bold">I</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Ion C.</p>
+                            <div class="flex text-yellow-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in relative">
+                    <div class="quote-mark">"</div>
+                    <p class="text-muted mb-6 relative z-10">
+                        „Igienizare foarte bine făcută.”
+                    </p>
+                    <div class="flex items-center space-x-3 relative z-10">
+                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                            <span class="text-accent font-bold">A</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Ana M.</p>
+                            <div class="flex text-yellow-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in relative">
+                    <div class="quote-mark">"</div>
+                    <p class="text-muted mb-6 relative z-10">
+                        „Aparatură modernă, proces organizat.”
+                    </p>
+                    <div class="flex items-center space-x-3 relative z-10">
+                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                            <span class="text-accent font-bold">A</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Alexandru R.</p>
+                            <div class="flex text-yellow-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in relative">
+                    <div class="quote-mark">"</div>
+                    <p class="text-muted mb-6 relative z-10">
+                        „Tratament fără surprize.”
+                    </p>
+                    <div class="flex items-center space-x-3 relative z-10">
+                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                            <span class="text-accent font-bold">E</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Elena D.</p>
+                            <div class="flex text-yellow-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-card fade-in relative">
+                    <div class="quote-mark">"</div>
+                    <p class="text-muted mb-6 relative z-10">
+                        „Am revenit pentru că a fost totul clar.”
+                    </p>
+                    <div class="flex items-center space-x-3 relative z-10">
+                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                            <span class="text-accent font-bold">C</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">Costin P.</p>
+                            <div class="flex text-yellow-400">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="#" class="btn-secondary">
+                    Vezi mai multe recenzii
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Appointment Section -->
+    <section id="programare" class="py-16 md:py-24 bg-purple-50 relative">
+        <div class="absolute inset-0 micro-dots"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="eyebrow">Programare</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+                    Programează-te
+                </h2>
+                <p class="text-lg text-muted max-w-2xl mx-auto">
+                    Completezi formularul, te sunăm pentru confirmare.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <form id="appointmentForm" class="premium-card">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Nume
+                                </label>
+                                <input type="text" id="name" name="name" required class="input-field">
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Telefon
+                                </label>
+                                <input type="tel" id="phone" name="phone" required class="input-field">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Email
+                                </label>
+                                <input type="email" id="email" name="email" required class="input-field">
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Mesaj (opțional)
+                                </label>
+                                <textarea id="message" name="message" rows="4" class="input-field"></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                Trimite
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="fade-in">
+                    <div class="premium-card h-full">
+                        <div class="space-y-8">
+                            <div>
+                                <h3 class="text-xl font-bold mb-6 text-gray-900 flex items-center space-x-2">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    <span>Contact rapid</span>
+                                </h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                            </svg>
+                                        </div>
+                                        <a href="tel:0726439492" class="text-gray-700 hover:text-accent transition text-lg">
+                                            0726 439 492
+                                        </a>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                                <polyline points="22,6 12,13 2,6"></polyline>
+                                            </svg>
+                                        </div>
+                                        <a href="mailto:agident80@gmail.com" class="text-gray-700 hover:text-accent transition text-lg">
+                                            agident80@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-divider"></div>
+
+                            <div>
+                                <h3 class="text-xl font-bold mb-6 text-gray-900 flex items-center space-x-2">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span>Locație</span>
+                                </h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                                <circle cx="12" cy="10" r="3"></circle>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-700 text-lg">
+                                                Șos. Panduri nr. 9, Sector 5
+                                            </p>
+                                            <p class="text-sm text-gray-500 mt-1">
+                                                Zona Marriott – Calea 13 Septembrie
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-divider"></div>
+
+                            <div>
+                                <h3 class="text-xl font-bold mb-6 text-gray-900 flex items-center space-x-2">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    <span>Program</span>
+                                </h3>
+                                <div class="space-y-3">
+                                    <p class="flex justify-between text-gray-700 text-lg">
+                                        <span>Luni – Vineri</span>
+                                        <span class="font-semibold">10:00 – 19:00</span>
+                                    </p>
+                                    <p class="flex justify-between text-gray-700 text-lg">
+                                        <span>Sâmbătă</span>
+                                        <span class="font-semibold">Programări</span>
+                                    </p>
+                                    <p class="flex justify-between text-gray-700 text-lg">
+                                        <span>Duminică</span>
+                                        <span class="font-semibold">Închis</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Maps Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Găsește-ne
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Șos. Panduri nr. 9, Sector 5, București
+                </p>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-lg">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2849.3401631341977!2d26.047753315344238!3d44.43784507910163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff37399c4c5b%3A0x8c77d3d7d3a8f3a8!2sȘoseaua%20Panduri%209%2C%20Bucure%C8%99ti%20050107!5e0!3m2!1sen!2sro!4v1705915098765!5m2!1sen!2sro" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="w-full h-96"
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 gradient-haze"></div>
+        <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-accent/10 rounded-full blur-3xl"></div>
+        <div class="absolute -top-20 -left-20 w-64 h-64 bg-accentDeep/10 rounded-full blur-3xl"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="fade-in">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="agident-logo-2.png" alt="Agident Logo" class="h-12 w-auto">
+                        <span class="text-2xl font-bold bg-gradient-to-r from-accent to-accentDeep bg-clip-text text-transparent">Agident</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Stomatologie modernă în Sector 5, București. 
+                        Oferim servicii profesionale cu atenție la detalii.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white hover:bg-gray-800 p-2 rounded-full transition-all duration-300 transform hover:scale-110">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white hover:bg-gray-800 p-2 rounded-full transition-all duration-300 transform hover:scale-110">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/40720088880" class="text-gray-400 hover:text-white hover:bg-gray-800 p-2 rounded-full transition-all duration-300 transform hover:scale-110" target="_blank">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <h3 class="text-lg font-semibold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Navigare</h3>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#servicii" class="hover:text-white transition hover:pl-2 duration-300 flex items-center group">
+                            <span class="w-1 h-1 bg-accent rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                            Servicii
+                        </a></li>
+                        <li><a href="#preturi" class="hover:text-white transition hover:pl-2 duration-300 flex items-center group">
+                            <span class="w-1 h-1 bg-accent rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                            Prețuri
+                        </a></li>
+                        <li><a href="#cazuri" class="hover:text-white transition hover:pl-2 duration-300 flex items-center group">
+                            <span class="w-1 h-1 bg-accent rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                            Cazuri
+                        </a></li>
+                        <li><a href="#echipa" class="hover:text-white transition hover:pl-2 duration-300 flex items-center group">
+                            <span class="w-1 h-1 bg-accent rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                            Echipă
+                        </a></li>
+                        <li><a href="#contact" class="hover:text-white transition hover:pl-2 duration-300 flex items-center group">
+                            <span class="w-1 h-1 bg-accent rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                            Contact
+                        </a></li>
+                    </ul>
+                </div>
+
+                <div class="fade-in">
+                    <h3 class="text-lg font-semibold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Program</h3>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-center space-x-3 group">
+                            <span class="w-2 h-2 bg-accent rounded-full transition-all duration-300 group-hover:scale-125"></span>
+                            <span class="group-hover:text-white transition-colors">Luni – Vineri: 10:00 – 19:00</span>
+                        </li>
+                        <li class="flex items-center space-x-3 group">
+                            <span class="w-2 h-2 bg-accent rounded-full transition-all duration-300 group-hover:scale-125"></span>
+                            <span class="group-hover:text-white transition-colors">Sâmbătă: Programări</span>
+                        </li>
+                        <li class="flex items-center space-x-3 group">
+                            <span class="w-2 h-2 bg-accent rounded-full transition-all duration-300 group-hover:scale-125"></span>
+                            <span class="group-hover:text-white transition-colors">Duminică: Închis</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="fade-in">
+                    <h3 class="text-lg font-semibold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Contact</h3>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-center space-x-3 group">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-all duration-300">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <a href="tel:0726439492" class="group-hover:text-white transition-colors">0726 439 492</a>
+                        </li>
+                        <li class="flex items-center space-x-3 group">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-all duration-300">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <a href="mailto:agident80@gmail.com" class="group-hover:text-white transition-colors">agident80@gmail.com</a>
+                        </li>
+                        <li class="flex items-center space-x-3 group">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-all duration-300">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <span class="group-hover:text-white transition-colors">Șos. Panduri nr. 9</span>
+                        </li>
+                        <li class="flex items-center space-x-3 group">
+                            <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-all duration-300">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <span class="group-hover:text-white transition-colors">Sector 5, București</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-accent/10 to-transparent opacity-30"></div>
+                <div class="flex flex-wrap justify-between items-center text-sm text-gray-400 relative z-10">
+                    <div class="flex space-x-6 mb-4 md:mb-0">
+                        <a href="#" class="hover:text-white transition hover:underline relative group">
+                            Termeni și condiții
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#" class="hover:text-white transition hover:underline relative group">
+                            Confidențialitate
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#" class="hover:text-white transition hover:underline relative group">
+                            Politica de cookie
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                        <span class="text-gray-500">Crafted in the clouds by</span>
+                        <img src="skyro-LOGO-6A-final -without tagline-01.png" alt="Skyro Logo" class="h-8 w-auto hover:opacity-80 transition-opacity duration-300">
+                    </div>
+                    <div class="text-center md:text-right w-full md:w-auto mt-4 md:mt-0">
+                        <p>&copy; 2026 Agident. Toate drepturile rezervate.</p>
+                        <p class="text-gray-500 text-xs mt-1">
+                            Designed with precision for dental excellence
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Triage pill functionality
+        const triagePills = document.querySelectorAll('.triage-pill');
+        triagePills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                triagePills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+            });
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Fade-in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        const appointmentForm = document.getElementById('appointmentForm');
+        appointmentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success message
+            const formData = new FormData(appointmentForm);
+            console.log('Form submitted:', Object.fromEntries(formData));
+            
+            // Reset form
+            appointmentForm.reset();
+            
+            // Show success alert
+            alert('Mesajul a fost trimis! Îți vom contacta în scurt timp pentru confirmare.');
+        });
+
+        // Sticky header effect
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Add transition to header
+        header.style.transition = 'transform 0.3s ease';
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "agident-dental-clinic",
+  "version": "1.0.0",
+  "description": "High-end dental clinic website for Agident - Cabinet stomatologic Sector 5, București",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "mkdir -p dist && copy index.html dist\\ && if exist assets (xcopy assets dist\\assets /E /I /H /Y)",
+    "preview": "cd dist && node ../server.js 8080"
+  },
+  "keywords": [
+    "dental",
+    "clinic",
+    "stomatology",
+    "website"
+  ],
+  "author": "Agident",
+  "license": "MIT"
+}
